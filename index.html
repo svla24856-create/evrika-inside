@@ -1,136 +1,549 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f7fb">
-  <title>evrika INSIDE — школьное сообщество</title>
-  <style>
-    :root{--bg:#f5f7fb;--paper:#fff;--ink:#172033;--muted:#687386;--line:#e4e9f1;--blue:#315efb;--blue2:#edf1ff;--red:#c43d4b;--green:#18794e;--shadow:0 12px 35px rgba(25,42,75,.07)}
-    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
-    button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}a{color:inherit}
-    .top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-    .topin{max-width:1100px;margin:auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-    .brand{font-weight:900;letter-spacing:-.7px;font-size:20px}.brand span{color:var(--blue)}
-    .nav{display:flex;gap:8px;align-items:center}.btn{border-radius:11px;padding:10px 14px;font-weight:700;background:#eef1f6;color:#26334b}.btn.primary{background:var(--blue);color:white}.btn.ghost{background:transparent}.btn.small{padding:7px 10px;font-size:13px}.btn:disabled{opacity:.5;cursor:not-allowed}
-    .wrap{max-width:1100px;margin:28px auto;padding:0 20px}.hero{background:linear-gradient(120deg,#fff,#eef3ff);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:var(--shadow);display:flex;justify-content:space-between;gap:22px;align-items:center}
-    h1{font-size:clamp(28px,5vw,42px);line-height:1.08;letter-spacing:-1.5px;margin:0 0 10px}.sub{color:var(--muted);max-width:600px;margin:0}.pill{display:inline-flex;background:var(--blue2);color:#3150bd;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800;margin-bottom:12px}
-    .layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;margin-top:22px}.panel,.post,.sidebox{background:var(--paper);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}
-    .panel{padding:20px;margin-bottom:18px}.panel h2{font-size:19px;margin:0 0 14px}.field{display:flex;flex-direction:column;gap:6px;margin:11px 0}.field label{font-size:13px;font-weight:750;color:#46536a}.field input,.field textarea,.field select,.authbox input{border:1px solid #dce2ec;border-radius:11px;padding:11px 12px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field textarea:focus,.field select:focus,.authbox input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #315efb18}.field textarea{min-height:115px;resize:vertical}.hint{font-size:12px;color:var(--muted)}
-    .filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.filter{background:#fff;border:1px solid var(--line);padding:8px 12px;border-radius:999px;color:#536078;font-weight:700;font-size:13px}.filter.active{background:var(--blue2);border-color:#cbd5ff;color:#274bd0}
-    .post{padding:18px;margin-bottom:13px}.posthead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.tag{font-size:11px;font-weight:800;color:#3652bb;background:#eef2ff;padding:4px 8px;border-radius:999px}.meta{color:var(--muted);font-size:12px;margin-top:5px}.post h3{margin:12px 0 7px;font-size:18px}.post p{margin:0;color:#354158;white-space:pre-wrap;overflow-wrap:anywhere}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:15px}.react{background:#f2f4f8;border-radius:10px;padding:7px 11px;color:#46536a;font-weight:750}.react.selected{background:#e9efff;color:#284bd0}.comments{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}.comment{padding:9px 0;border-bottom:1px solid #f0f2f6}.comment:last-child{border:0}.comment small{color:var(--muted)}.comment p{font-size:14px;margin-top:3px}.commentform{display:flex;gap:8px;margin-top:10px}.commentform input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px}
-    .sidebox{padding:17px;margin-bottom:14px}.sidebox h3{margin:0 0 8px;font-size:15px}.sidebox p,.sidebox li{font-size:13px;color:var(--muted)}.sidebox ul{padding-left:18px;margin:8px 0}.notice{background:#fff8e8;border:1px solid #f4dfae;border-radius:12px;padding:12px;color:#76551a;font-size:13px}
-    .empty{text-align:center;padding:35px 15px;color:var(--muted)}.hidden{display:none!important}.modalback{position:fixed;inset:0;background:#17203370;z-index:10;display:grid;place-items:center;padding:18px}.modal{background:white;border-radius:18px;padding:22px;width:min(420px,100%);box-shadow:var(--shadow)}.modal h2{margin:0 0 14px}.modal .field{margin:10px 0}.modalfoot{display:flex;gap:8px;justify-content:flex-end;margin-top:15px}.authstatus{font-size:12px;color:var(--muted);max-width:230px;text-align:right}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:20;background:#172033;color:#fff;padding:11px 16px;border-radius:12px;box-shadow:var(--shadow);max-width:90vw}
-    footer{max-width:1100px;margin:28px auto 40px;padding:0 20px;color:var(--muted);font-size:12px}
-    @media(max-width:800px){.layout{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}.topin{padding:11px 14px}.wrap{padding:0 14px;margin-top:18px}.authstatus{display:none}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>evrika INSIDE</title>
+<style>
+:root {
+  --bg:#f4f5f8;
+  --card:#ffffff;
+  --text:#171923;
+  --muted:#777d8b;
+  --accent:#635bff;
+  --border:#e7e8ef;
+  --shadow:0 8px 28px rgba(20,25,50,.06);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,Arial,sans-serif;transition:.2s;
+}
+body.dark{--bg:#101116;--card:#191b23;--text:#f5f5f7;--muted:#a0a3b0;--border:#30323c;--shadow:0 8px 28px #0004}
+body.gold{--bg:#11100e;--card:#1d1a15;--text:#fff;--muted:#c3bba9;--accent:#d5ad56;--border:#403724}
+body.purple{--bg:#f5f0ff;--card:#fff;--text:#25183c;--muted:#81738f;--accent:#9b59d0}
+body.custom{--accent:var(--custom-accent)}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0}
+.topbar{
+  height:72px;background:var(--card);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;position:sticky;top:0;z-index:10;
+}
+.logo{font-weight:900;font-size:22px;letter-spacing:-1px}
+.logo span{color:var(--accent)}
+.top-actions{display:flex;gap:10px;align-items:center}
+.btn{
+  background:var(--accent);color:white;padding:11px 17px;
+  border-radius:12px;font-weight:700;
+}
+.btn.secondary{background:var(--bg);color:var(--text);border:1px solid var(--border)}
+.icon-btn{
+  width:40px;height:40px;border-radius:12px;
+  background:var(--bg);color:var(--text);font-size:18px;
+}
+.layout{
+  max-width:1250px;margin:28px auto;padding:0 20px;
+  display:grid;grid-template-columns:230px minmax(0,650px) 260px;gap:22px;
+}
+.panel,.post,.hero,.composer{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:19px;box-shadow:var(--shadow);
+}
+.sidebar{height:max-content;padding:16px;position:sticky;top:94px}
+.nav-item{
+  padding:13px 12px;border-radius:12px;display:flex;gap:12px;
+  color:var(--muted);cursor:pointer;margin:4px 0;font-weight:650;
+}
+.nav-item:hover,.nav-item.active{background:var(--bg);color:var(--accent)}
+.section-title{font-size:13px;color:var(--muted);margin:22px 10px 8px;text-transform:uppercase;letter-spacing:1px}
+.hero{padding:25px;margin-bottom:18px;background:linear-gradient(130deg,var(--card),var(--bg))}
+.hero h1{font-size:27px;margin:0 0 9px}
+.hero p{color:var(--muted);line-height:1.5;margin:0}
+.composer{padding:17px;margin-bottom:18px}
+.composer-top{display:flex;gap:12px;align-items:center}
+.avatar{
+  width:42px;height:42px;border-radius:50%;background:var(--accent);
+  color:white;display:grid;place-items:center;font-weight:800;overflow:hidden;
+  flex-shrink:0;
+}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.composer textarea{
+  resize:vertical;min-height:75px;width:100%;border:0;outline:0;
+  background:transparent;color:var(--text);padding:10px;
+}
+.composer-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+select,.field{
+  background:var(--bg);color:var(--text);border:1px solid var(--border);
+  border-radius:10px;padding:11px;width:100%;outline:none;
+}
+.post{padding:18px;margin-bottom:16px}
+.post-head{display:flex;align-items:center;gap:11px}
+.post-author{font-weight:750}
+.post-time{font-size:12px;color:var(--muted);margin-top:4px}
+.post-text{line-height:1.65;margin:17px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.post-image{width:100%;border-radius:13px;max-height:430px;object-fit:cover}
+.post-actions{display:flex;gap:8px;border-top:1px solid var(--border);padding-top:13px;flex-wrap:wrap}
+.action{
+  background:var(--bg);color:var(--muted);padding:9px 13px;
+  border-radius:10px;font-weight:650;
+}
+.action:hover,.action.liked{color:var(--accent)}
+.comments{margin-top:15px;border-top:1px solid var(--border);padding-top:12px}
+.comment{padding:10px;background:var(--bg);border-radius:10px;margin:8px 0;font-size:14px}
+.comment-form{display:flex;gap:8px;margin-top:10px}
+.comment-form input{flex:1;min-width:0}
+.right-card{padding:17px;margin-bottom:16px}
+.right-card h3{margin:0 0 12px}
+.right-card p{font-size:14px;color:var(--muted);line-height:1.5}
+.tag{display:inline-block;padding:7px 10px;background:var(--bg);border-radius:9px;margin:3px;font-size:12px}
+.empty{text-align:center;padding:45px 15px;color:var(--muted)}
+.modal-bg{
+  display:none;position:fixed;inset:0;background:#0009;z-index:30;
+  align-items:center;justify-content:center;padding:15px;
+}
+.modal{
+  background:var(--card);color:var(--text);width:100%;max-width:430px;
+  max-height:90vh;overflow:auto;padding:25px;border-radius:20px;
+}
+.modal h2{margin-top:0}
+.modal .field{margin:7px 0 13px}
+.modal label{font-size:13px;font-weight:700}
+.modal-actions{display:flex;gap:9px;margin-top:12px}
+.modal-actions button{flex:1}
+.small{font-size:12px;color:var(--muted);line-height:1.5}
+.profile-cover{height:110px;background:linear-gradient(120deg,var(--accent),#b4aaff);border-radius:15px}
+.profile-info{padding:0 15px 15px}
+.profile-info .avatar{width:75px;height:75px;margin-top:-35px;border:4px solid var(--card)}
+.mobile-nav{display:none}
+.hidden{display:none!important}
+.toast{
+  position:fixed;bottom:25px;left:50%;transform:translateX(-50%);
+  background:#20212a;color:white;padding:12px 18px;border-radius:12px;
+  z-index:80;display:none;
+}
+@media(max-width:1000px){
+  .layout{grid-template-columns:200px minmax(0,1fr)}
+  .right-column{display:none}
+}
+@media(max-width:700px){
+  .topbar{height:62px;padding:0 15px}
+  .logo{font-size:19px}
+  .layout{display:block;padding:0 12px;margin:15px auto 85px}
+  .left-column{display:none}
+  .hero{padding:19px}
+  .hero h1{font-size:23px}
+  .post{padding:14px}
+  .composer{padding:13px}
+  .mobile-nav{
+    display:flex;position:fixed;bottom:0;left:0;right:0;z-index:20;
+    background:var(--card);border-top:1px solid var(--border);
+    justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));
+  }
+  .mobile-nav button{background:transparent;color:var(--muted);font-size:20px;padding:5px}
+}
+</style>
 </head>
 <body>
-<header class="top"><div class="topin">
-  <div class="brand">evrika <span>INSIDE</span></div>
-  <div class="nav"><span class="authstatus" id="authStatus">Гость</span><button class="btn" id="authBtn">Войти</button><button class="btn primary" id="writeBtn">Написать</button></div>
-</div></header>
-<main class="wrap">
-  <section class="hero">
-    <div><span class="pill">СООБЩЕСТВО ОДНОЙ ШКОЛЫ</span><h1>Школьная жизнь.<br>Без лишнего шума.</h1><p class="sub">Делись опытом, обсуждай школьные правила и предлагай изменения. Публикации проходят проверку перед появлением в общей ленте.</p></div>
-    <button class="btn primary" id="heroWrite">Поделиться историей</button>
-  </section>
-  <div class="layout">
-    <section>
-      <div class="filters" id="filters">
-        <button class="filter active" data-cat="all">Все</button>
-        <button class="filter" data-cat="Учителя и уроки">Учителя и уроки</button>
-        <button class="filter" data-cat="Правила школы">Правила школы</button>
-        <button class="filter" data-cat="Условия и безопасность">Условия и безопасность</button>
-        <button class="filter" data-cat="События">События</button>
-        <button class="filter" data-cat="Идеи и предложения">Идеи и предложения</button>
-      </div>
-      <div id="feed"><div class="empty">Загружаем публикации…</div></div>
-    </section>
-    <aside>
-      <div class="sidebox"><h3>Правила evrika INSIDE</h3><ul><li>Описывай конкретные события и отделяй факты от мнения.</li><li>Не публикуй фамилии, телефоны, адреса, фото и другие личные данные.</li><li>Запрещены травля, угрозы, оскорбления и призывы к нападкам.</li><li>Не выдавай неподтверждённые обвинения за доказанный факт.</li></ul></div>
-      <div class="notice"><b>Важно.</b> Публикации и комментарии сначала проверяются модератором. Это помогает обсуждать проблемы, а не превращать сайт в доску травли.</div>
-      <div class="sidebox" style="margin-top:14px"><h3>Как работает анонимность?</h3><p>Можно выбрать публикацию под ником или анонимно для других посетителей. Для защиты от спама сервис всё равно использует аккаунт автора.</p></div>
-      <div class="sidebox hidden" id="adminBox"><h3>Модерация</h3><p>Есть материалы, ожидающие проверки.</p><button class="btn primary small" id="adminBtn">Открыть очередь</button></div>
-    </aside>
+<header class="topbar">
+  <div class="logo">evrika <span>INSIDE</span></div>
+  <div class="top-actions">
+    <button class="icon-btn" onclick="showPage('settings')" title="Настройки">⚙</button>
+    <button class="btn" id="authButton" onclick="openAuth()">Войти</button>
   </div>
-</main>
-<footer>evrika INSIDE · Независимое школьное сообщество. Сайт не является официальным ресурсом школы.</footer>
+</header>
 
-<div class="modalback hidden" id="authModal"><div class="modal">
-  <h2 id="authTitle">Вход</h2><div class="field"><label>Email</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com"></div>
-  <div class="field"><label>Пароль</label><input id="password" type="password" autocomplete="current-password" placeholder="Минимум 6 символов"></div>
-  <div class="hint" id="authHint">Войди или создай аккаунт. Email не показывается другим пользователям.</div>
-  <div class="modalfoot"><button class="btn" data-close="authModal">Отмена</button><button class="btn" id="switchAuth">Создать аккаунт</button><button class="btn primary" id="doAuth">Войти</button></div>
-</div></div>
+<div class="layout">
+  <aside class="left-column">
+    <div class="panel sidebar">
+      <div class="nav-item active" onclick="showPage('feed')">⌂ Лента</div>
+      <div class="nav-item" onclick="showPage('popular')">🔥 Популярное</div>
+      <div class="nav-item" onclick="showPage('profile')">◉ Мой профиль</div>
+      <div class="nav-item" onclick="showPage('help')">♥ Не молчи, Эврика</div>
+      <div class="nav-item" onclick="showPage('settings')">⚙ Настройки</div>
+      <div class="section-title">Сообщество</div>
+      <div class="nav-item" onclick="showPage('feed','Школьная жизнь')"># Школьная жизнь</div>
+      <div class="nav-item" onclick="showPage('feed','Идеи')"># Идеи</div>
+      <div class="nav-item" onclick="showPage('feed','Мероприятия')"># Мероприятия</div>
+    </div>
+  </aside>
 
-<div class="modalback hidden" id="postModal"><div class="modal">
-  <h2>Новая публикация</h2>
-  <div class="field"><label>Заголовок</label><input id="postTitle" maxlength="90" placeholder="Коротко опиши тему"></div>
-  <div class="field"><label>Категория</label><select id="postCategory"><option>Учителя и уроки</option><option>Правила школы</option><option>Условия и безопасность</option><option>События</option><option>Идеи и предложения</option></select></div>
-  <div class="field"><label>Текст</label><textarea id="postBody" maxlength="2500" placeholder="Что произошло? Когда? Что именно ты наблюдал(а)? Не указывай имена и личные данные."></textarea></div>
-  <div class="field"><label>Как показывать автора?</label><select id="postMode"><option value="anonymous">Анонимно</option><option value="nickname">Под ником</option></select></div>
-  <div class="field hidden" id="nickField"><label>Никнейм</label><input id="postNick" maxlength="24" placeholder="Например, Ученик_10"></div>
-  <div class="notice">Публикация попадёт в общую ленту только после проверки. Не добавляй фамилии, фотографии или личные данные других людей.</div>
-  <div class="modalfoot"><button class="btn" data-close="postModal">Отмена</button><button class="btn primary" id="submitPost">Отправить на проверку</button></div>
-</div></div>
+  <main>
+    <section id="feedPage">
+      <div class="hero">
+        <h1>Твоя школа. Твой голос.</h1>
+        <p>Место, где ученики могут делиться идеями, обсуждать школьную жизнь и быть услышанными.</p>
+      </div>
+      <div class="composer">
+        <div class="composer-top">
+          <div class="avatar" id="composerAvatar">?</div>
+          <textarea id="postText" placeholder="Что нового? Поделись с сообществом..."></textarea>
+        </div>
+        <div class="composer-bottom">
+          <select id="postCategory" style="width:auto;max-width:180px">
+            <option>Школьная жизнь</option>
+            <option>Идеи</option>
+            <option>Мероприятия</option>
+            <option>Учёба</option>
+            <option>Другое</option>
+          </select>
+          <label class="small"><input type="checkbox" id="anonymous"> Анонимно</label>
+          <label class="action">📷 Фото <input type="file" id="postFile" accept="image/*" hidden></label>
+          <button class="btn" onclick="createPost()">Опубликовать</button>
+        </div>
+        <div id="imagePreview"></div>
+      </div>
+      <div id="feed"></div>
+    </section>
 
-<div class="modalback hidden" id="reportModal"><div class="modal">
-  <h2>Пожаловаться</h2><div class="field"><label>Причина</label><select id="reportReason"><option>Личные данные</option><option>Оскорбления или травля</option><option>Угроза или опасность</option><option>Неподтверждённое обвинение</option><option>Спам или другое</option></select></div>
-  <div class="field"><label>Комментарий (необязательно)</label><textarea id="reportText" maxlength="500" placeholder="Что именно нарушает правила?"></textarea></div>
-  <div class="modalfoot"><button class="btn" data-close="reportModal">Отмена</button><button class="btn primary" id="submitReport">Отправить жалобу</button></div>
-</div></div>
-<div id="toast" class="toast hidden"></div>
+    <section id="profilePage" class="hidden">
+      <div class="panel" style="overflow:hidden">
+        <div class="profile-cover"></div>
+        <div class="profile-info">
+          <div class="avatar" id="profileAvatar">?</div>
+          <h2 id="profileName">Гость</h2>
+          <p id="profileBio" class="small">Пока ничего не написано.</p>
+          <button class="btn" onclick="editProfile()">Редактировать профиль</button>
+          <h3>Мои публикации</h3>
+          <div id="myPosts"></div>
+        </div>
+      </div>
+    </section>
 
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-  import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-  import { getFirestore, collection, addDoc, getDocs, query, where, orderBy, serverTimestamp, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    <section id="popularPage" class="hidden">
+      <div class="hero"><h1>🔥 Популярное</h1><p>Публикации с наибольшим количеством реакций.</p></div>
+      <div id="popularFeed"></div>
+    </section>
 
-  // ВСТАВЬ СЮДА конфигурацию своего Firebase-проекта из Firebase Console.
-  const firebaseConfig = {
-    apiKey: "PASTE_API_KEY",
-    authDomain: "PASTE_PROJECT.firebaseapp.com",
-    projectId: "PASTE_PROJECT_ID",
-    storageBucket: "PASTE_PROJECT.appspot.com",
-    messagingSenderId: "PASTE_SENDER_ID",
-    appId: "PASTE_APP_ID"
+    <section id="helpPage" class="hidden">
+      <div class="hero">
+        <h1>♥ Не молчи, Эврика</h1>
+        <p>Травля, унижение и давление не должны становиться нормой.</p>
+      </div>
+      <div class="panel right-card">
+        <h3>Если ты столкнулся с травлей</h3>
+        <p>Ты не обязан справляться с этим в одиночку. Расскажи взрослому, которому доверяешь: родителю, классному руководителю или школьному психологу.</p>
+        <p>Если ситуация повторяется, запиши, что произошло, когда и где. Сохрани сообщения или другие подтверждения.</p>
+        <p>Не распространяй унизительные материалы и не поддерживай травлю реакциями или комментариями.</p>
+        <button class="btn" onclick="openHelp()">Как попросить о помощи</button>
+      </div>
+      <div class="panel right-card">
+        <h3>Важно</h3>
+        <p>Этот раздел пока не отправляет обращения администрации школы. Официальные контакты и порядок обращения нужно добавить после согласования со школой.</p>
+      </div>
+    </section>
+
+    <section id="settingsPage" class="hidden">
+      <div class="hero"><h1>Настройки</h1><p>Настрой сайт под себя.</p></div>
+      <div class="panel right-card">
+        <h3>Оформление</h3>
+        <p>Выбери тему сайта:</p>
+        <button class="action" onclick="setTheme('')">Светлая</button>
+        <button class="action" onclick="setTheme('dark')">Чёрная</button>
+        <button class="action" onclick="setTheme('gold')">Чёрная + золотая</button>
+        <button class="action" onclick="setTheme('purple')">Белая + фиолетовая</button>
+        <button class="action" onclick="setTheme('custom')">Своя тема</button>
+        <div id="customSettings" class="hidden" style="margin-top:15px">
+          <label>Цвет акцента</label>
+          <input type="color" id="customAccent" value="#635bff" onchange="customTheme()">
+        </div>
+      </div>
+      <div class="panel right-card">
+        <h3>Аккаунт</h3>
+        <button class="btn secondary" onclick="logout()">Выйти из аккаунта</button>
+      </div>
+    </section>
+  </main>
+
+  <aside class="right-column">
+    <div class="panel right-card">
+      <h3>О сообществе</h3>
+      <p>evrika INSIDE — пространство для идей, обсуждений и школьных новостей.</p>
+      <span class="tag">#Эврика</span><span class="tag">#Ученики</span>
+    </div>
+    <div class="panel right-card">
+      <h3>Наши принципы</h3>
+      <p>Уважение к другим</p><p>Конструктивные обсуждения</p><p>Никакой травли</p><p>Ответственность за слова</p>
+    </div>
+  </aside>
+</div>
+
+<nav class="mobile-nav">
+  <button onclick="showPage('feed')">⌂</button>
+  <button onclick="showPage('popular')">🔥</button>
+  <button onclick="showPage('help')">♥</button>
+  <button onclick="showPage('profile')">◉</button>
+  <button onclick="showPage('settings')">⚙</button>
+</nav>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal" id="modal"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const get = (key, fallback) => {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+  catch { return fallback; }
+};
+const save = (key,value) => localStorage.setItem(key,JSON.stringify(value));
+
+let user = get('evrika_user',null);
+let posts = get('evrika_posts',[]);
+let currentPage = 'feed';
+let selectedImage = '';
+let lastPostText = '';
+let lastPostTime = 0;
+
+function toast(message){
+  $('toast').textContent=message;
+  $('toast').style.display='block';
+  setTimeout(()=>$('toast').style.display='none',2600);
+}
+function openModal(html){
+  $('modal').innerHTML=html;
+  $('modalBg').style.display='flex';
+}
+function closeModal(){$('modalBg').style.display='none'}
+$('modalBg').addEventListener('click',e=>{if(e.target===$('modalBg'))closeModal()});
+
+function openAuth(){
+  openModal(`
+    <h2>Создать аккаунт</h2>
+    <p class="small">Регистрация в демонстрационном режиме.</p>
+    <label>Настоящее имя и фамилия</label>
+    <input class="field" id="realName" placeholder="Имя Фамилия">
+    <p class="small">Это поле не показывается в публичном профиле. В этой демонстрационной версии данные хранятся только в браузере и не передаются администратору.</p>
+    <label>Публичный никнейм</label>
+    <input class="field" id="regNick" placeholder="Как тебя будут видеть другие">
+    <label>Email</label>
+    <input class="field" id="regEmail" type="email" placeholder="email@example.com">
+    <label>Пароль</label>
+    <input class="field" id="regPassword" type="password" placeholder="Не менее 6 символов">
+    <div class="modal-actions">
+      <button class="btn" onclick="register()">Зарегистрироваться</button>
+      <button class="btn secondary" onclick="showLogin()">Войти</button>
+    </div>
+    <p class="small">Не используй здесь настоящий пароль от других сервисов.</p>
+  `);
+}
+function showLogin(){
+  openModal(`
+    <h2>Вход</h2>
+    <label>Email</label><input class="field" id="loginEmail" type="email">
+    <label>Пароль</label><input class="field" id="loginPassword" type="password">
+    <div class="modal-actions">
+      <button class="btn" onclick="login()">Войти</button>
+      <button class="btn secondary" onclick="openAuth()">Регистрация</button>
+    </div>
+  `);
+}
+function register(){
+  const realName=$('realName').value.trim();
+  const nick=$('regNick').value.trim();
+  const email=$('regEmail').value.trim().toLowerCase();
+  const password=$('regPassword').value;
+  if(!realName||!nick||!email||password.length<6){toast('Заполни все поля. Пароль от 6 символов.');return}
+  const accounts=get('evrika_accounts',[]);
+  if(accounts.some(a=>a.email===email)){toast('Этот email уже зарегистрирован.');return}
+  const account={realName,nick,email,password,bio:'',avatar:''};
+  accounts.push(account);save('evrika_accounts',accounts);
+  user=account;save('evrika_user',user);
+  closeModal();updateUser();toast('Аккаунт создан!');
+}
+function login(){
+  const email=$('loginEmail').value.trim().toLowerCase();
+  const password=$('loginPassword').value;
+  const account=get('evrika_accounts',[]).find(a=>a.email===email&&a.password===password);
+  if(!account){toast('Неверный email или пароль.');return}
+  user=account;save('evrika_user',user);closeModal();updateUser();toast('Ты вошёл в аккаунт.');
+}
+function logout(){
+  user=null;localStorage.removeItem('evrika_user');updateUser();showPage('feed');toast('Ты вышел из аккаунта.');
+}
+function updateUser(){
+  $('authButton').textContent=user?user.nick:'Войти';
+  $('composerAvatar').textContent=user?user.nick[0].toUpperCase():'?';
+  $('profileName').textContent=user?user.nick:'Гость';
+  $('profileBio').textContent=user?(user.bio||'Пока ничего не написано.'):'Войди, чтобы увидеть профиль.';
+  $('profileAvatar').innerHTML=user&&user.avatar?`<img src="${user.avatar}">`:user?user.nick[0].toUpperCase():'?';
+}
+function requireLogin(){
+  if(user)return true;
+  toast('Сначала зарегистрируйся или войди.');
+  openAuth();return false;
+}
+function createPost(){
+  if(!requireLogin())return;
+  const text=$('postText').value.trim();
+  if(!text&&!selectedImage){toast('Добавь текст или фотографию.');return}
+  if(text===lastPostText&&Date.now()-lastPostTime<8000){toast('Не отправляй одинаковые публикации подряд.');return}
+  const post={
+    id:Date.now(),uid:user.email,
+    author=$('anonymous').checked?'Анонимно':user.nick,
+    text,category:$('postCategory').value,
+    image:selectedImage,likes:[],comments:[],
+    time:new Date().toLocaleString('ru-RU')
   };
-  // Вставь UID своего аккаунта администратора после первой регистрации.
-  const ADMIN_UIDS = ["PASTE_ADMIN_UID"];
-
-  const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
-  const $ = id => document.getElementById(id);
-  let currentUser = null, currentFilter = "all", authMode = "login", reportTarget = null, adminMode = false, unsubscribe = null;
-  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const dateText = ts => ts?.toDate ? ts.toDate().toLocaleString("ru-RU",{dateStyle:"medium",timeStyle:"short"}) : "Недавно";
-  function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),3000)}
-  function modal(id,show=true){$(id).classList.toggle("hidden",!show)}
-  function requireAuth(){if(!currentUser){modal("authModal");return false}return true}
-  function isAdmin(){return !!currentUser && ADMIN_UIDS.includes(currentUser.uid)}
-  function authorLabel(p){return p.authorMode==="anonymous"?"Анонимный ученик":(p.nickname||"Участник")}
-  function openComposer(){if(!requireAuth())return;modal("postModal")}
-  $("writeBtn").onclick=$("heroWrite").onclick=openComposer;
-  $("authBtn").onclick=()=>currentUser?signOut(auth):modal("authModal");
-  document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>modal(b.dataset.close,false));
-  $("postMode").onchange=()=> $("nickField").classList.toggle("hidden",$("postMode").value!=="nickname");
-  $("switchAuth").onclick=()=>{authMode=authMode==="login"?"register":"login";$("authTitle").textContent=authMode==="login"?"Вход":"Регистрация";$("doAuth").textContent=authMode==="login"?"Войти":"Зарегистрироваться";$("switchAuth").textContent=authMode==="login"?"Создать аккаунт":"У меня есть аккаунт";$("authHint").textContent="Email используется для входа и не показывается в публикациях."};
-  $("doAuth").onclick=async()=>{try{let e=$("email").value.trim(),p=$("password").value;if(!e||p.length<6)throw Error("Укажи email и пароль минимум из 6 символов.");if(authMode==="register")await createUserWithEmailAndPassword(auth,e,p);else await signInWithEmailAndPassword(auth,e,p);modal("authModal",false);toast("Вы вошли в аккаунт.")}catch(e){toast(e.message)}};
-  onAuthStateChanged(auth,u=>{currentUser=u;$("authStatus").textContent=u?(u.email||"Аккаунт"):"Гость";$("authBtn").textContent=u?"Выйти":"Войти";$("adminBox").classList.toggle("hidden",!isAdmin());renderFeed()});
-  $("submitPost").onclick=async()=>{try{if(!requireAuth())return;let title=$("postTitle").value.trim(),body=$("postBody").value.trim(),mode=$("postMode").value,nick=$("postNick").value.trim();if(title.length<4||body.length<20)throw Error("Добавь заголовок и опиши ситуацию подробнее (не менее 20 символов).");if(mode==="nickname"&&nick.length<2)throw Error("Укажи никнейм.");await addDoc(collection(db,"posts"),{title,body,category:$("postCategory").value,authorUid:currentUser.uid,authorMode:mode,nickname:mode==="nickname"?nick:"",status:"pending",createdAt:serverTimestamp()});modal("postModal",false);$("postTitle").value=$("postBody").value=$("postNick").value="";toast("Отправлено на модерацию.");}catch(e){toast(e.message)}};
-  $("filters").onclick=e=>{let b=e.target.closest("[data-cat]");if(!b)return;currentFilter=b.dataset.cat;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));renderFeed()};
-  async function renderFeed(){if(!firebaseReady())return;let feed=$("feed");feed.innerHTML='<div class="empty">Загружаем публикации…</div>';try{let qy=query(collection(db,"posts"),where("status","==","approved"),orderBy("createdAt","desc"));let snap=await getDocs(qy);let posts=snap.docs.map(d=>({id:d.id,...d.data()}));if(currentFilter!=="all")posts=posts.filter(p=>p.category===currentFilter);if(!posts.length){feed.innerHTML='<div class="panel empty">Пока нет опубликованных историй. Стань первым, кто предложит полезную тему.</div>';return}feed.innerHTML="";for(let p of posts)feed.appendChild(await makePost(p));}catch(e){feed.innerHTML='<div class="panel empty">Не удалось загрузить ленту. Проверь настройки Firebase и правила Firestore.</div>';console.error(e)}}
-  function firebaseReady(){return firebaseConfig.apiKey!=="PASTE_API_KEY"&&firebaseConfig.projectId!=="PASTE_PROJECT_ID"}
-  async function makePost(p){let el=document.createElement("article");el.className="post";let rx={like:0,dislike:0},my="";try{let rs=await getDocs(collection(db,"posts",p.id,"reactions"));rs.forEach(r=>{let v=r.data();if(v.type==="like")rx.like++;if(v.type==="dislike")rx.dislike++;if(currentUser&&r.id===currentUser.uid)my=v.type})}catch{}
-    let cs=[];try{let c=await getDocs(query(collection(db,"posts",p.id,"comments"),where("status","==","approved"),orderBy("createdAt","asc")));cs=c.docs.map(d=>({id:d.id,...d.data()}))}catch{}
-    el.innerHTML=`<div class="posthead"><div><span class="tag">${esc(p.category)}</span><div class="meta">${esc(authorLabel(p))} · ${esc(dateText(p.createdAt))}</div></div><button class="btn small" data-report="${esc(p.id)}">Пожаловаться</button></div><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p><div class="actions"><button class="react ${my==="like"?"selected":""}" data-react="like" data-id="${esc(p.id)}">👍 ${rx.like}</button><button class="react ${my==="dislike"?"selected":""}" data-react="dislike" data-id="${esc(p.id)}">👎 ${rx.dislike}</button><span class="meta">${cs.length} комментариев</span></div><div class="comments"><div class="commentlist">${cs.map(c=>`<div class="comment"><small>${esc(c.authorMode==="anonymous"?"Анонимно":c.nickname||"Участник")} · ${esc(dateText(c.createdAt))}</small><p>${esc(c.body)}</p></div>`).join("")||'<span class="hint">Пока нет комментариев.</span>'}</div><div class="commentform"><input maxlength="500" placeholder="Написать комментарий…" aria-label="Комментарий"><button class="btn small primary" data-comment="${esc(p.id)}">Отправить</button></div></div>`;
-    return el;
-  }
-  $("feed").onclick=async e=>{let r=e.target.closest("[data-react]"),c=e.target.closest("[data-comment]"),f=e.target.closest("[data-report]");try{if(r){if(!requireAuth())return;let ref=doc(db,"posts",r.dataset.id,"reactions",currentUser.uid),old=await getDoc(ref);if(old.exists()&&old.data().type===r.dataset.react)await setDoc(ref,{type:"none",updatedAt:serverTimestamp()});else await setDoc(ref,{type:r.dataset.react,updatedAt:serverTimestamp()});renderFeed()}else if(c){if(!requireAuth())return;let inp=c.parentElement.querySelector("input"),body=inp.value.trim();if(body.length<2)throw Error("Комментарий слишком короткий.");await addDoc(collection(db,"posts",c.dataset.comment,"comments"),{body,authorUid:currentUser.uid,authorMode:"anonymous",nickname:"",status:"pending",createdAt:serverTimestamp()});inp.value="";toast("Комментарий отправлен на проверку.")}else if(f){if(!requireAuth())return;reportTarget=f.dataset.report;modal("reportModal")}}catch(err){toast(err.message)}};
-  $("submitReport").onclick=async()=>{try{if(!requireAuth()||!reportTarget)return;await addDoc(collection(db,"reports"),{postId:reportTarget,reason:$("reportReason").value,details:$("reportText").value.trim(),reporterUid:currentUser.uid,status:"open",createdAt:serverTimestamp()});modal("reportModal",false);$("reportText").value="";toast("Жалоба отправлена модератору.")}catch(e){toast(e.message)}};
-  $("adminBtn").onclick=async()=>{if(!isAdmin())return;try{let s=await getDocs(query(collection(db,"posts"),where("status","==","pending")));let html='<div class="panel"><h2>Очередь публикаций</h2>';for(let d of s.docs){let p=d.data();html+=`<div class="comment"><b>${esc(p.title)}</b><p>${esc(p.body)}</p><small>${esc(p.category)}</small><div class="actions"><button class="btn primary small" data-approve="${d.id}">Одобрить</button><button class="btn small" data-reject="${d.id}">Отклонить</button></div></div>`}html+='</div>';let feed=$("feed");feed.innerHTML=html||'<div class="panel empty">Очередь пуста.</div>'}catch(e){toast(e.message)}};
-  $("feed").addEventListener("click",async e=>{let a=e.target.closest("[data-approve]"),r=e.target.closest("[data-reject]");if(!isAdmin())return;try{if(a){await setDoc(doc(db,"posts",a.dataset.approve),{status:"approved"},{merge:true})}if(r){await setDoc(doc(db,"posts",r.dataset.reject),{status:"rejected"},{merge:true})}toast("Статус обновлён.");$("adminBtn").click()}catch(err){toast(err.message)}});
-  if(!firebaseReady()){$("feed").innerHTML='<div class="panel empty"><b>Нужно подключить Firebase.</b><br>Открой README.md и выполни шаги настройки. После этого лента и аккаунты заработают.</div>'}
+  posts.unshift(post);save('evrika_posts',posts);
+  lastPostText=text;lastPostTime=Date.now();
+  $('postText').value='';$('postFile').value='';selectedImage='';
+  $('imagePreview').innerHTML='';
+  render();toast('Публикация добавлена.');
+}
+$('postFile').addEventListener('change',e=>{
+  const file=e.target.files[0];if(!file)return;
+  if(file.size>2*1024*1024){toast('Для демо выбери фото до 2 МБ.');return}
+  const reader=new FileReader();
+  reader.onload=()=>{selectedImage=reader.result;$('imagePreview').innerHTML='<img class="post-image" src="'+selectedImage+'">'};
+  reader.readAsDataURL(file);
+});
+function renderPost(p){
+  const liked=user&&p.likes.includes(user.email);
+  return `
+  <article class="post">
+    <div class="post-head">
+      <div class="avatar">${escapeHtml(p.author[0])}</div>
+      <div><div class="post-author">${escapeHtml(p.author)}</div>
+      <div class="post-time">${escapeHtml(p.time)} · ${escapeHtml(p.category)}</div></div>
+    </div>
+    ${p.text?`<div class="post-text">${escapeHtml(p.text)}</div>`:''}
+    ${p.image?`<img class="post-image" src="${p.image}">`:''}
+    <div class="post-actions">
+      <button class="action ${liked?'liked':''}" onclick="likePost(${p.id})">♥ ${p.likes.length}</button>
+      <button class="action" onclick="toggleComments(${p.id})">Комментарии ${p.comments.length}</button>
+      ${user&&p.uid===user.email?`<button class="action" onclick="deletePost(${p.id})">Удалить</button>`:''}
+      <button class="action" onclick="reportPost(${p.id})">Пожаловаться</button>
+    </div>
+    <div id="comments-${p.id}" class="comments hidden">
+      ${p.comments.map(c=>`<div class="comment"><b>${escapeHtml(c.author)}</b><br>${escapeHtml(c.text)}</div>`).join('')}
+      <div class="comment-form">
+        <input class="field" id="commentInput-${p.id}" placeholder="Написать комментарий...">
+        <button class="btn" onclick="addComment(${p.id})">➤</button>
+      </div>
+    </div>
+  </article>`;
+}
+function escapeHtml(value){
+  return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function likePost(id){
+  if(!requireLogin())return;
+  const p=posts.find(x=>x.id===id);
+  if(p.likes.includes(user.email))p.likes=p.likes.filter(x=>x!==user.email);
+  else p.likes.push(user.email);
+  save('evrika_posts',posts);render();
+}
+function toggleComments(id){
+  if(!requireLogin())return;
+  const el=$('comments-'+id);el.classList.toggle('hidden');
+}
+function addComment(id){
+  if(!requireLogin())return;
+  const p=posts.find(x=>x.id===id);
+  const input=$('commentInput-'+id);
+  const text=input.value.trim();
+  if(!text)return;
+  const previous=p.comments[p.comments.length-1];
+  if(previous&&previous.text===text){toast('Не отправляй одинаковые комментарии подряд.');return}
+  p.comments.push({author:user.nick,text});
+  save('evrika_posts',posts);render();
+  $('comments-'+id).classList.remove('hidden');
+}
+function deletePost(id){
+  const p=posts.find(x=>x.id===id);
+  if(!user||p.uid!==user.email)return;
+  if(!confirm('Удалить публикацию?'))return;
+  posts=posts.filter(x=>x.id!==id);save('evrika_posts',posts);render();
+}
+function reportPost(id){
+  const reports=get('evrika_reports',[]);
+  reports.push({postId:id,by:user?user.email:'guest',time:Date.now()});
+  save('evrika_reports',reports);toast('Жалоба сохранена в этом браузере.');
+}
+function render(){
+  const category=currentPage==='feed'?window.currentCategory:null;
+  const list=posts.filter(p=>!category||p.category===category);
+  $('feed').innerHTML=list.length?list.map(renderPost).join(''):'<div class="panel empty">Пока публикаций нет.<br>Стань первым, кто поделится идеей!</div>';
+  $('popularFeed').innerHTML=[...posts].sort((a,b)=>b.likes.length-a.likes.length).map(renderPost).join('')||'<div class="empty">Пока нет публикаций.</div>';
+  $('myPosts').innerHTML=user?posts.filter(p=>p.uid===user.email).map(renderPost).join('')||'<p class="small">У тебя пока нет публикаций.</p>':'Войди в аккаунт.';
+}
+function showPage(page,category=null){
+  currentPage=page;window.currentCategory=category;
+  ['feed','profile','popular','help','settings'].forEach(p=>$(p+'Page').classList.toggle('hidden',p!==page));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  render();
+}
+function editProfile(){
+  if(!requireLogin())return;
+  openModal(`
+    <h2>Редактировать профиль</h2>
+    <label>Никнейм</label><input class="field" id="editNick" value="${escapeHtml(user.nick)}">
+    <label>О себе</label><textarea class="field" id="editBio">${escapeHtml(user.bio||'')}</textarea>
+    <label>Аватар</label><input class="field" type="file" id="avatarFile" accept="image/*">
+    <button class="btn" onclick="saveProfile()">Сохранить</button>
+  `);
+}
+function saveProfile(){
+  const nick=$('editNick').value.trim();
+  if(!nick){toast('Никнейм не может быть пустым.');return}
+  user.nick=nick;user.bio=$('editBio').value.trim();
+  const file=$('avatarFile').files[0];
+  const finish=()=>{
+    save('evrika_user',user);
+    const accounts=get('evrika_accounts',[]);
+    const i=accounts.findIndex(a=>a.email===user.email);
+    if(i>=0)accounts[i]=user;
+    save('evrika_accounts',accounts);
+    closeModal();updateUser();render();toast('Профиль обновлён.');
+  };
+  if(file){
+    if(file.size>2*1024*1024){toast('Фото должно быть до 2 МБ.');return}
+    const r=new FileReader();r.onload=()=>{user.avatar=r.result;finish()};r.readAsDataURL(file);
+  }else finish();
+}
+function setTheme(theme){
+  document.body.className=theme;
+  localStorage.setItem('evrika_theme',theme);
+  $('customSettings').classList.toggle('hidden',theme!=='custom');
+}
+function customTheme(){
+  const color=$('customAccent').value;
+  document.documentElement.style.setProperty('--custom-accent',color);
+  localStorage.setItem('evrika_custom',color);
+}
+function openHelp(){
+  openModal(`
+    <h2>Как попросить о помощи</h2>
+    <p>Можно начать с простых слов:</p>
+    <div class="comment">«Мне нужна помощь. В школе происходит ситуация, из-за которой мне некомфортно. Я хочу рассказать об этом и понять, что можно сделать».</div>
+    <p class="small">Обратись к взрослому, которому доверяешь. Если опасность происходит прямо сейчас, сразу найди взрослого рядом.</p>
+    <button class="btn" onclick="closeModal()">Понятно</button>
+  `);
+}
+function tutorial(){
+  if(localStorage.getItem('evrika_tutorial'))return;
+  openModal(`
+    <h2>Добро пожаловать в evrika INSIDE!</h2>
+    <p>Здесь можно делиться идеями и обсуждать школьную жизнь.</p>
+    <p>1. Создай аккаунт и настрой профиль.</p>
+    <p>2. Напиши публикацию или добавь фотографию.</p>
+    <p>3. Общайся в комментариях и ставь реакции.</p>
+    <p>4. Не публикуй чужие личные данные и не участвуй в травле.</p>
+    <button class="btn" onclick="localStorage.setItem('evrika_tutorial','1');closeModal()">Начать</button>
+    <button class="btn secondary" onclick="localStorage.setItem('evrika_tutorial','1');closeModal()">Пропустить</button>
+  `);
+}
+const savedTheme=localStorage.getItem('evrika_theme')||'';
+setTheme(savedTheme);
+if(localStorage.getItem('evrika_custom')){
+  $('customAccent').value=localStorage.getItem('evrika_custom');
+  customTheme();
+}
+updateUser();render();
+setTimeout(tutorial,500);
 </script>
 </body>
 </html>
