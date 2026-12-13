@@ -192,6 +192,10 @@ a{color:var(--accent)}
     </div>
   </div>
   <div class="card">
+    <h2>Хранение медиа</h2>
+    <p class="muted">Аватары и обложки загружаются через ImageKit. Firebase Storage для этих файлов не используется.</p>
+  </div>
+  <div class="card">
     <h2>Аккаунт</h2>
     <button class="btn danger" onclick="logout()">Выйти из аккаунта</button>
   </div>
@@ -230,9 +234,6 @@ import {
  getFirestore,collection,doc,getDoc,getDocs,addDoc,setDoc,updateDoc,
  deleteDoc,query,where,orderBy,onSnapshot,serverTimestamp,arrayUnion,arrayRemove,limit
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-import {
- getStorage,ref,uploadBytes,getDownloadURL
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
 
 const firebaseConfig={
  apiKey:"AIzaSyARzRz9xkLmCpsfebdZ55ybn24l4cNBY_g",
@@ -243,7 +244,9 @@ const firebaseConfig={
  appId:"1:944359232843:web:6752440b91fabd378a44ce",
  measurementId:"G-DEV2XZKWX2"
 };
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),storage=getStorage(app);
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const IMAGEKIT_PUBLIC_KEY="public_/O3iN8mMXHp9HbbXFJ7PZCGIrEc=";
+const IMAGE_AUTH_URL="https://evrika-image-auth.fnafboris.workers.dev/";
 const ADMIN_UID="5K9fA5QmfwSA5TsvlUzofoi68sI";
 
 let user=null,profile=null,posts=[],authMode="login",unsubPosts=null;
@@ -444,25 +447,48 @@ async function saveProfileText(nick,bio){
  await loadProfile();renderProfile();toast("Профиль обновлён");
 }
 async function uploadProfileMedia(file,type){
- if(!file)return;
- if(type==="avatar"&&!["image/jpeg","image/png","image/webp"].includes(file.type))return toast("Аватар должен быть изображением");
+ if(!file||!user)return;
+ if(type==="avatar"&&!['image/jpeg','image/png','image/webp'].includes(file.type))return toast("Аватар должен быть изображением");
  if(type==="avatar"&&file.size>5*1024*1024)return toast("Аватар: максимум 5 МБ");
- if(type==="cover"&&!["image/jpeg","image/png","image/webp","video/mp4","video/webm"].includes(file.type))return toast("Выбери JPG, PNG, WEBP, MP4 или WEBM");
+ if(type==="cover"&&!['image/jpeg','image/png','image/webp','video/mp4','video/webm'].includes(file.type))return toast("Выбери JPG, PNG, WEBP, MP4 или WEBM");
  if(type==="cover"&&file.size>25*1024*1024)return toast("Обложка: максимум 25 МБ");
  if(type==="cover"&&file.type.startsWith("video/")){
-  const duration=await getVideoDuration(file);
-  if(duration>15)return toast("Видео для обложки должно быть не длиннее 15 секунд");
+  try{const duration=await getVideoDuration(file);if(duration>15)return toast("Видео для обложки должно быть не длиннее 15 секунд");}
+  catch(e){return toast("Не удалось проверить видео")}
  }
  try{
-  toast("Загружаю файл...");
-  const path=`profiles/${user.uid}/${type}/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g,"_")}`;
-  const storageRef=ref(storage,path);
-  await uploadBytes(storageRef,file,{contentType:file.type});
-  const url=await getDownloadURL(storageRef);
-  const data=type==="avatar"?{avatar:url}:{coverUrl:url,coverType:file.type.startsWith("video/")?"video":"image"};
-  await setDoc(doc(db,"publicProfiles",user.uid),{...data,nick:profile?.nick||"Ученик",bio:profile?.bio||"",nickLower:(profile?.nick||"ученик").toLowerCase()},{merge:true});
+  toast("Подготавливаю безопасную загрузку...");
+  const idToken=await user.getIdToken(true);
+  const authResponse=await fetch(IMAGE_AUTH_URL,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({idToken})
+  });
+  const signature=await authResponse.json().catch(()=>({}));
+  if(!authResponse.ok||!signature.token||!signature.signature||!signature.expire){
+   throw new Error(signature.error||"Не удалось получить подпись загрузки");
+  }
+  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_").slice(-100)||"upload";
+  const form=new FormData();
+  form.append("file",file);
+  form.append("fileName",`${type}_${Date.now()}_${safeName}`);
+  form.append("publicKey",IMAGEKIT_PUBLIC_KEY);
+  form.append("token",signature.token);
+  form.append("signature",signature.signature);
+  form.append("expire",String(signature.expire));
+  form.append("folder",`/evrika-inside/profiles/${user.uid}/${type}`);
+  form.append("useUniqueFileName","true");
+  toast("Загружаю файл в ImageKit...");
+  const uploadResponse=await fetch("https://upload.imagekit.io/api/v1/files/upload",{method:"POST",body:form});
+  const uploaded=await uploadResponse.json().catch(()=>({}));
+  if(!uploadResponse.ok||!uploaded.url)throw new Error(uploaded.message||uploaded.help||"ImageKit отклонил загрузку");
+  const data=type==="avatar"?{avatar:uploaded.url}:{coverUrl:uploaded.url,coverType:file.type.startsWith("video/")?"video":"image"};
+  await setDoc(doc(db,"publicProfiles",user.uid),{
+   ...data,nick:profile?.nick||"Ученик",bio:profile?.bio||"",
+   nickLower:(profile?.nick||"ученик").toLowerCase()
+  },{merge:true});
   await loadProfile();renderProfile();toast("Файл загружен");
- }catch(e){toast("Ошибка загрузки: "+e.message)}
+ }catch(e){console.error("ImageKit upload error:",e);toast("Ошибка загрузки: "+(e.message||"неизвестная ошибка"))}
 }
 function getVideoDuration(file){
  return new Promise((resolve,reject)=>{
