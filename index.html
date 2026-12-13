@@ -9,99 +9,76 @@
 :root{
  --bg:#f4f5f8;--card:#fff;--text:#171923;--muted:#777d8b;
  --accent:#5b62e8;--line:#e8e9ef;--soft:#eef0ff;
+ --field:#f4f5f8;--nav:#fff;--buttonText:#fff;
 }
 [data-theme="dark"]{
  --bg:#101114;--card:#1b1d22;--text:#f4f4f5;--muted:#a1a1aa;
  --accent:#9298ff;--line:#30323a;--soft:#292b39;
+ --field:#15161a;--nav:#1b1d22;--buttonText:#101114;
 }
 [data-theme="gold"]{
  --bg:#080808;--card:#14120d;--text:#f8f2df;
  --muted:#b8a77a;--accent:#d4af37;--line:#55431b;
- --soft:#29200d;
+ --soft:#29200d;--field:#100e09;--nav:#100e09;
+ --buttonText:#171006;
 }
 [data-theme="purple"]{
  --bg:#faf8ff;--card:#fff;--text:#21172e;
- --muted:#82748e;--accent:#8954cf;--line:#eadff5;--soft:#f2eaff;
+ --muted:#82748e;--accent:#8954cf;--line:#eadff5;
+ --soft:#f2eaff;--field:#faf8ff;--nav:#fff;--buttonText:#fff;
 }
 [data-theme="custom"]{
- --bg:#f4f5f8;--card:#fff;--text:#171923;--muted:#777d8b;
- --accent:var(--custom-accent,#5b62e8);--line:#e8e9ef;--soft:#eef0ff;
+ --bg:var(--c-bg);--card:var(--c-card);--text:var(--c-text);
+ --muted:var(--c-muted);--accent:var(--c-accent);
+ --line:var(--c-line);--soft:var(--c-soft);
+ --field:var(--c-field);--nav:var(--c-nav);
+ --buttonText:var(--c-buttonText);
 }
 *{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Inter,Arial,sans-serif;transition:.2s;
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;transition:.2s}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-header{
- position:sticky;top:0;z-index:5;background:var(--card);
- border-bottom:1px solid var(--line);
-}
-.nav{
- max-width:1150px;margin:auto;padding:15px 20px;
- display:flex;align-items:center;justify-content:space-between;gap:12px;
-}
+header{position:sticky;top:0;z-index:5;background:var(--nav);border-bottom:1px solid var(--line)}
+.nav{max-width:1150px;margin:auto;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .logo{font-size:22px;font-weight:900;letter-spacing:-1px}
 .logo span{color:var(--accent)}
 nav{display:flex;gap:7px;flex-wrap:wrap}
-nav button,.secondary{
- border:0;background:var(--soft);color:var(--text);
- padding:10px 13px;border-radius:11px;
-}
-nav button.active,.primary{
- background:var(--accent);color:white;
-}
-[data-theme="gold"] .primary,
-[data-theme="gold"] nav button.active{color:#171006}
+nav button,.secondary{border:1px solid var(--line);background:var(--soft);color:var(--text);padding:10px 13px;border-radius:11px}
+nav button.active,.primary{background:var(--accent);color:var(--buttonText)}
 main{max-width:1150px;margin:28px auto;padding:0 18px}
 .page{display:none}
 .page.active{display:block}
-.hero{
- padding:30px;border-radius:22px;background:var(--card);
- border:1px solid var(--line);margin-bottom:20px;
-}
+.hero{padding:30px;border-radius:22px;background:var(--card);border:1px solid var(--line);margin-bottom:20px}
 .hero h1{font-size:clamp(27px,5vw,42px);margin:0 0 10px}
 .hero p{color:var(--muted);line-height:1.6}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:20px}
-.card{
- background:var(--card);border:1px solid var(--line);
- border-radius:17px;padding:19px;margin-bottom:15px;
-}
+.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:19px;margin-bottom:15px}
 h2{font-size:20px;margin:0 0 15px}
+h3{font-size:16px}
 .muted{color:var(--muted)}
-input,textarea,select{
- width:100%;padding:12px;border:1px solid var(--line);
- background:var(--bg);color:var(--text);
- border-radius:11px;margin:6px 0 12px;outline:none;
-}
-textarea{min-height:100px;resize:vertical}
+label{display:block;margin-top:10px;font-size:14px}
+input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);background:var(--field);color:var(--text);border-radius:11px;margin:6px 0 12px;outline:none}
+input[type="checkbox"]{width:auto;margin:0}
+input[type="color"]{width:48px;height:38px;padding:3px;margin:0;cursor:pointer}
+textarea{min-height:110px;resize:vertical}
 button.primary{border:0;padding:12px 18px;border-radius:11px;font-weight:700}
 button:disabled{opacity:.5;cursor:not-allowed}
 .post-head{display:flex;justify-content:space-between;gap:10px}
 .post-author{font-weight:750}
 .post-text{line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
 .post-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
-.post-actions button{
- background:var(--soft);color:var(--text);
- border:0;border-radius:9px;padding:9px 12px;
-}
-.avatar{
- width:42px;height:42px;border-radius:50%;object-fit:cover;
- background:var(--soft);display:grid;place-items:center;
- font-weight:800;flex-shrink:0;
-}
+.post-actions button{background:var(--soft);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px 12px}
 .row{display:flex;align-items:center;gap:12px}
 small{color:var(--muted)}
 .hidden{display:none!important}
 .theme-list{display:flex;gap:8px;flex-wrap:wrap}
-.theme-list button{border:1px solid var(--line)}
 .comment{border-top:1px solid var(--line);padding:12px 0}
 footer{text-align:center;color:var(--muted);padding:30px}
-.gold-title{
- background:linear-gradient(110deg,#8c6b16,#f5d76e,#d4af37,#fff0a6,#9b741b);
- -webkit-background-clip:text;background-clip:text;color:transparent;
-}
+.status{display:inline-block;padding:6px 10px;border-radius:20px;background:var(--soft);font-size:12px}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.setting-row span{font-size:14px}
+.notice{padding:13px;border-radius:12px;background:var(--soft);color:var(--text);line-height:1.5;margin:12px 0}
+.admin-sender{font-size:17px;font-weight:800;overflow-wrap:anywhere}
 @media(max-width:760px){
  .grid{grid-template-columns:1fr}
  .nav{align-items:flex-start;flex-direction:column}
@@ -115,17 +92,18 @@ footer{text-align:center;color:var(--muted);padding:30px}
 <body>
 
 <header>
- <div class="nav">
-  <div class="logo">evrika <span>INSIDE</span></div>
-  <nav>
-   <button class="active" data-page="home">Лента</button>
-   <button data-page="popular">Популярное</button>
-   <button data-page="profile">Профиль</button>
-   <button data-page="help">Помощь</button>
-   <button data-page="settings">Настройки</button>
-  </nav>
-  <div id="authStatus" class="muted">Гость</div>
- </div>
+<div class="nav">
+ <div class="logo">evrika <span>INSIDE</span></div>
+ <nav>
+  <button class="active" data-page="home">Лента</button>
+  <button data-page="popular">Популярное</button>
+  <button data-page="profile">Профиль</button>
+  <button data-page="help">Не молчи</button>
+  <button data-page="settings">Настройки</button>
+  <button id="adminNav" class="hidden" data-page="admin">Админ</button>
+ </nav>
+ <div id="authStatus" class="muted">Гость</div>
+</div>
 </header>
 
 <main>
@@ -136,16 +114,15 @@ footer{text-align:center;color:var(--muted);padding:30px}
  </div>
  <div class="grid">
   <div>
-   <div class="card" id="composer">
+   <div class="card">
     <h2>Создать публикацию</h2>
     <p class="muted" id="guestNotice">Войди или зарегистрируйся, чтобы публиковать.</p>
     <textarea id="postText" placeholder="Что у тебя нового?"></textarea>
     <select id="postCategory">
      <option>Общее</option><option>Школьная жизнь</option>
-     <option>Идеи</option><option>Мероприятия</option>
-     <option>Учёба</option>
+     <option>Идеи</option><option>Мероприятия</option><option>Учёба</option>
     </select>
-    <label class="row"><input type="checkbox" id="anonymous" style="width:auto"> Анонимная публикация</label>
+    <label class="row"><input type="checkbox" id="anonymous"> Анонимная публикация</label>
     <button class="primary" id="publishBtn">Опубликовать</button>
    </div>
    <div id="feed"></div>
@@ -185,19 +162,50 @@ footer{text-align:center;color:var(--muted);padding:30px}
 <section id="help" class="page">
  <div class="hero">
   <h1>Не молчи, Эврика</h1>
-  <p>Травля, унижение и давление не должны становиться нормой.</p>
+  <p>Система обращений по проблемам школьной жизни.</p>
  </div>
  <div class="card">
-  <h2>Ты не один</h2>
-  <p class="muted">Если тебя обижают или ты видишь травлю, обратись к взрослому, которому доверяешь: родителю, учителю или школьному психологу.</p>
-  <p class="muted">Не публикуй здесь имена, адреса, телефоны и личные фотографии других людей.</p>
+  <h2>Обращение в администрацию школы</h2>
+  <div class="notice">
+   Обращение не публикуется в общей ленте. Его смогут прочитать отправитель и уполномоченный администратор сайта.
+  </div>
+  <p id="reportGuest" class="muted">Для отправки обращения необходимо войти в аккаунт.</p>
+  <div id="reportForm" class="hidden">
+   <label>Твой никнейм</label>
+   <input id="reportSender" disabled>
+   <label>Класс</label>
+   <input id="reportClass" disabled>
+   <label>Тема обращения</label>
+   <select id="reportTopic">
+    <option>Травля и конфликты</option>
+    <option>Угрозы и безопасность</option>
+    <option>Проблема с учёбой</option>
+    <option>Школьные правила</option>
+    <option>Другое</option>
+   </select>
+   <label>Кому адресовано</label>
+   <select id="reportRecipient">
+    <option>Администрации школы</option>
+    <option>Классному руководителю</option>
+    <option>Школьному психологу</option>
+    <option>Ответственному за программу «Не молчи, Эврика»</option>
+   </select>
+   <label>Текст обращения</label>
+   <textarea id="reportBody" maxlength="8000" placeholder="Уважаемая администрация школы!&#10;&#10;Хочу сообщить о проблеме..."></textarea>
+   <button class="primary" id="sendReport">Отправить обращение</button>
+   <p id="reportMessage" class="muted"></p>
+  </div>
+ </div>
+ <div class="card">
+  <h2>Мои обращения</h2>
+  <div id="myReports" class="muted">Войди в аккаунт, чтобы посмотреть свои обращения.</div>
  </div>
 </section>
 
 <section id="settings" class="page">
  <div class="card">
-  <h2>Оформление</h2>
-  <p class="muted">Выбери тему сайта.</p>
+  <h2>Оформление сайта</h2>
+  <p class="muted">Выбери готовую тему или настрой каждый цвет самостоятельно.</p>
   <div class="theme-list">
    <button class="secondary" data-theme-choice="light">Светлая</button>
    <button class="secondary" data-theme-choice="dark">Чёрная</button>
@@ -205,13 +213,29 @@ footer{text-align:center;color:var(--muted);padding:30px}
    <button class="secondary" data-theme-choice="purple">Белая & Фиолетовая</button>
    <button class="secondary" data-theme-choice="custom">Своя тема</button>
   </div>
-  <div id="customTheme" class="hidden">
-   <label>Цвет акцента</label><input type="color" id="customColor" value="#5b62e8">
+ </div>
+ <div class="card hidden" id="customTheme">
+  <h2>Редактор собственной темы</h2>
+  <div id="colorControls"></div>
+  <div class="theme-list" style="margin-top:15px">
+   <button class="primary" id="saveColors">Сохранить цвета</button>
+   <button class="secondary" id="resetColors">Сбросить настройки</button>
   </div>
  </div>
  <div class="card">
   <h2>Аккаунт</h2>
   <div id="accountSettings" class="muted">Ты не вошёл в аккаунт.</div>
+ </div>
+</section>
+
+<section id="admin" class="page">
+ <div class="hero">
+  <h1>Административная панель</h1>
+  <p>Управление обращениями школьного сообщества.</p>
+ </div>
+ <div class="card">
+  <h2>Обращения учеников</h2>
+  <div id="adminReports">Загрузка обращений...</div>
  </div>
 </section>
 
@@ -221,7 +245,8 @@ footer{text-align:center;color:var(--muted);padding:30px}
   <div id="registerFields">
    <label>Настоящее имя и фамилия</label>
    <input id="realName" autocomplete="name" maxlength="100" placeholder="Имя Фамилия">
-   <small>Имя нужно только для удостоверения личности. Оно не отображается другим пользователям и доступно только администратору.</small>
+   <small>Данные не отображаются другим ученикам. Их может просматривать только администратор.</small>
+   <label>Класс</label><input id="className" maxlength="20" placeholder="Например, 9 «А»">
    <label>Никнейм</label><input id="regNick" maxlength="30" placeholder="Твой никнейм">
   </div>
   <label>Email</label><input id="email" type="email" autocomplete="email">
@@ -232,6 +257,7 @@ footer{text-align:center;color:var(--muted);padding:30px}
  </div>
 </section>
 </main>
+
 <footer>evrika INSIDE · DISCIPLINE · RESPECT · UNITY</footer>
 
 <script type="module">
@@ -243,8 +269,10 @@ import {
 import {
  getFirestore,doc,setDoc,getDoc,collection,addDoc,
  query,orderBy,onSnapshot,serverTimestamp,deleteDoc,
- updateDoc,increment
+ updateDoc,increment,getDocs,where
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+const ADMIN_UID="5K9fA5QmfwSA5TsvlUzofoi68sI";
 
 const firebaseConfig={
  apiKey:"AIzaSyARrZz9xkLmCpsfebdZ55ybn24l4cNBY_g",
@@ -259,64 +287,96 @@ const firebaseConfig={
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
-
 const $=id=>document.getElementById(id);
-let currentUser=null;
-let profile=null;
-let registerMode=true;
-let posts=[];
-let unsubscribePosts=null;
+
+let currentUser=null,profile=null,privateData=null;
+let registerMode=true,posts=[],unsubscribePosts=null;
+const isAdmin=()=>currentUser?.uid===ADMIN_UID;
 
 function showPage(id){
+ if(id==="admin"&&!isAdmin())return showPage("home");
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  $(id).classList.add("active");
- document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ document.querySelectorAll("nav button[data-page]").forEach(b=>
+  b.classList.toggle("active",b.dataset.page===id)
+ );
+ if(id==="admin")loadAdminReports();
+ if(id==="help")loadMyReports();
 }
-document.querySelectorAll("nav button").forEach(b=>{
- b.onclick=()=>showPage(b.dataset.page);
-});
+document.querySelectorAll("nav button[data-page]").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+
 function showAuth(){showPage("auth");$("authError").textContent="";}
 function escapeHTML(s=""){
  return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function friendlyError(e){
+ const map={
+  "auth/email-already-in-use":"Этот email уже зарегистрирован.",
+  "auth/invalid-email":"Некорректный email.",
+  "auth/weak-password":"Пароль слишком простой.",
+  "auth/invalid-credential":"Неверный email или пароль.",
+  "permission-denied":"Недостаточно прав Firestore. Проверь правила базы данных.",
+  "unavailable":"Нет соединения с Firebase."
+ };
+ return map[e.code]||e.message||"Произошла ошибка.";
+}
+
+/* ТЕМЫ */
+const defaults={
+ bg:"#f4f5f8",card:"#ffffff",text:"#171923",muted:"#777d8b",
+ accent:"#5b62e8",line:"#e8e9ef",soft:"#eef0ff",
+ field:"#f4f5f8",nav:"#ffffff",buttonText:"#ffffff"
+};
+const labels={
+ bg:"Фон сайта",card:"Фон карточек",text:"Основной текст",
+ muted:"Дополнительный текст",accent:"Кнопки и акценты",
+ line:"Границы",soft:"Вторичные блоки",field:"Поля ввода",
+ nav:"Фон верхней панели",buttonText:"Текст кнопок"
+};
+let customColors={...defaults};
+try{
+ customColors={...defaults,...JSON.parse(localStorage.getItem("evrika-custom-colors")||"{}")};
+}catch{}
+function applyColors(){
+ Object.entries(customColors).forEach(([k,v])=>
+  document.documentElement.style.setProperty("--c-"+k,v)
+ );
+}
+function renderColorControls(){
+ $("colorControls").innerHTML=Object.entries(labels).map(([k,v])=>`
+  <div class="setting-row"><span>${v}</span>
+  <input type="color" data-color="${k}" value="${customColors[k]}"></div>
+ `).join("");
+ document.querySelectorAll("[data-color]").forEach(input=>{
+  input.oninput=()=>{
+   customColors[input.dataset.color]=input.value;
+   applyColors();
+  };
+ });
 }
 function setTheme(theme){
  document.documentElement.dataset.theme=theme;
  localStorage.setItem("evrika-theme",theme);
  $("customTheme").classList.toggle("hidden",theme!=="custom");
+ applyColors();
 }
+applyColors();
+renderColorControls();
 setTheme(localStorage.getItem("evrika-theme")||"light");
-document.querySelectorAll("[data-theme-choice]").forEach(b=>{
- b.onclick=()=>setTheme(b.dataset.themeChoice);
-});
-$("customColor").oninput=e=>{
- document.documentElement.style.setProperty("--custom-accent",e.target.value);
+
+document.querySelectorAll("[data-theme-choice]").forEach(b=>b.onclick=()=>setTheme(b.dataset.themeChoice));
+$("saveColors").onclick=()=>{
+ localStorage.setItem("evrika-custom-colors",JSON.stringify(customColors));
+ setTheme("custom");
+ alert("Цвета сохранены.");
 };
-$("customColor").onchange=e=>localStorage.setItem("evrika-color",e.target.value);
-const savedColor=localStorage.getItem("evrika-color");
-if(savedColor){$("customColor").value=savedColor;document.documentElement.style.setProperty("--custom-accent",savedColor);}
+$("resetColors").onclick=()=>{
+ customColors={...defaults};
+ localStorage.setItem("evrika-custom-colors",JSON.stringify(customColors));
+ renderColorControls();applyColors();setTheme("custom");
+};
 
-function updateUI(){
- const logged=!!currentUser;
- $("authStatus").innerHTML=logged
- ?`<span>${escapeHTML(profile?.nick||currentUser.email)}</span>`
- :`<button class="primary" id="loginOpen">Войти</button>`;
- $("loginOpen")?.addEventListener("click",showAuth);
- $("guestNotice").classList.toggle("hidden",logged);
- $("postText").disabled=!logged;
- $("postCategory").disabled=!logged;
- $("anonymous").disabled=!logged;
- $("publishBtn").disabled=!logged;
- $("profileEdit").classList.toggle("hidden",!logged);
- $("profileInfo").classList.toggle("hidden",logged);
- $("accountSettings").textContent=logged?currentUser.email:"Ты не вошёл в аккаунт.";
- if(logged){
-  $("nickname").value=profile?.nick||"";
-  $("bio").value=profile?.bio||"";
-  $("avatarUrl").value=profile?.avatar||"";
-  $("profileInfo").textContent="Твой профиль";
- }
-}
-
+/* РЕГИСТРАЦИЯ И ВХОД */
 function authMode(){
  $("authTitle").textContent=registerMode?"Регистрация":"Вход";
  $("authBtn").textContent=registerMode?"Зарегистрироваться":"Войти";
@@ -324,61 +384,75 @@ function authMode(){
  $("switchAuth").textContent=registerMode?"У меня есть аккаунт":"Создать аккаунт";
  $("password").autocomplete=registerMode?"new-password":"current-password";
 }
-$("switchAuth").onclick=()=>{registerMode=!registerMode;authMode();$("authError").textContent="";};
+$("switchAuth").onclick=()=>{
+ registerMode=!registerMode;authMode();$("authError").textContent="";
+};
 
 $("authBtn").onclick=async()=>{
- const email=$("email").value.trim();
- const password=$("password").value;
+ const email=$("email").value.trim(),password=$("password").value;
  $("authError").textContent="";
  try{
   if(registerMode){
-   const realName=$("realName").value.trim();
+   const fullName=$("realName").value.trim();
+   const className=$("className").value.trim();
    const nick=$("regNick").value.trim();
-   if(realName.split(/\s+/).length<2)throw Error("Укажи имя и фамилию.");
-   if(nick.length<2)throw Error("Никнейм должен содержать минимум 2 символа.");
+   if(fullName.split(/\s+/).length<2)throw Error("Укажи имя и фамилию.");
+   if(!className)throw Error("Укажи класс.");
+   if(nick.length<2)throw Error("Никнейм слишком короткий.");
    if(password.length<8)throw Error("Пароль должен содержать минимум 8 символов.");
+
    const cred=await createUserWithEmailAndPassword(auth,email,password);
    await setDoc(doc(db,"privateUsers",cred.user.uid),{
-    fullName:realName,email:email,createdAt:serverTimestamp()
+    fullName,className,email,createdAt:serverTimestamp()
    });
    await setDoc(doc(db,"publicProfiles",cred.user.uid),{
-    nick:nick,bio:"",avatar:"",createdAt:serverTimestamp()
+    nick,bio:"",avatar:"",createdAt:serverTimestamp()
    });
   }else{
    await signInWithEmailAndPassword(auth,email,password);
   }
- }catch(e){
-  $("authError").textContent=friendlyError(e);
- }
+ }catch(e){$("authError").textContent=friendlyError(e);}
 };
 
-function friendlyError(e){
- const map={
-  "auth/email-already-in-use":"Этот email уже зарегистрирован.",
-  "auth/invalid-email":"Некорректный email.",
-  "auth/weak-password":"Пароль слишком простой.",
-  "auth/invalid-credential":"Неверный email или пароль.",
-  "auth/api-key-not-valid.-please-pass-a-valid-api-key.":"Firebase не принимает API-ключ. Проверь настройки Google Cloud.",
-  "permission-denied":"Недостаточно прав Firestore. Проверь правила базы данных.",
-  "unavailable":"Нет соединения с Firebase."
- };
- return map[e.code]||e.message||"Произошла ошибка.";
-}
-
 onAuthStateChanged(auth,async user=>{
- currentUser=user;
- profile=null;
+ currentUser=user;profile=null;privateData=null;
  if(user){
   try{
-   const snap=await getDoc(doc(db,"publicProfiles",user.uid));
-   profile=snap.exists()?snap.data():null;
+   const [pub,priv]=await Promise.all([
+    getDoc(doc(db,"publicProfiles",user.uid)),
+    getDoc(doc(db,"privateUsers",user.uid))
+   ]);
+   profile=pub.exists()?pub.data():null;
+   privateData=priv.exists()?priv.data():null;
   }catch(e){console.error(e);}
-  showPage("home");
- }else{
-  showPage("home");
  }
  updateUI();
 });
+
+function updateUI(){
+ const logged=!!currentUser;
+ $("authStatus").innerHTML=logged
+  ?`${escapeHTML(profile?.nick||currentUser.email)} <button class="secondary" id="quickLogout">Выйти</button>`
+  :`<button class="primary" id="loginOpen">Войти</button>`;
+ $("loginOpen")?.addEventListener("click",showAuth);
+ $("quickLogout")?.addEventListener("click",()=>signOut(auth));
+ $("adminNav").classList.toggle("hidden",!isAdmin());
+ $("guestNotice").classList.toggle("hidden",logged);
+ ["postText","postCategory","anonymous","publishBtn"].forEach(id=>$(id).disabled=!logged);
+ $("profileEdit").classList.toggle("hidden",!logged);
+ $("profileInfo").classList.toggle("hidden",logged);
+ $("reportGuest").classList.toggle("hidden",logged);
+ $("reportForm").classList.toggle("hidden",!logged);
+ $("accountSettings").textContent=logged?currentUser.email:"Ты не вошёл в аккаунт.";
+ if(logged){
+  $("nickname").value=profile?.nick||"";
+  $("bio").value=profile?.bio||"";
+  $("avatarUrl").value=profile?.avatar||"";
+  $("profileInfo").textContent="Твой профиль";
+  $("reportSender").value=profile?.nick||"Никнейм не указан";
+  $("reportClass").value=privateData?.className||"Не указан";
+ }
+}
 
 $("logoutBtn").onclick=()=>signOut(auth);
 $("saveProfile").onclick=async()=>{
@@ -388,17 +462,16 @@ $("saveProfile").onclick=async()=>{
  try{
   profile={...profile,nick,bio:$("bio").value.trim(),avatar:$("avatarUrl").value.trim()};
   await setDoc(doc(db,"publicProfiles",currentUser.uid),profile,{merge:true});
-  updateUI();
-  alert("Профиль сохранён.");
+  updateUI();alert("Профиль сохранён.");
  }catch(e){alert(friendlyError(e));}
 };
 
+/* ПУБЛИКАЦИИ */
 function subscribePosts(){
  if(unsubscribePosts)unsubscribePosts();
  const q=query(collection(db,"posts"),orderBy("createdAt","desc"));
  unsubscribePosts=onSnapshot(q,snap=>{
-  posts=snap.docs.map(d=>({id:d.id,...d.data()}));
-  renderPosts();
+  posts=snap.docs.map(d=>({id:d.id,...d.data()}));renderPosts();
  },e=>console.error(e));
 }
 function renderPosts(){
@@ -421,8 +494,9 @@ function renderPosts(){
    </div>
   </article>`;
  }).join("");
- $("feed").innerHTML=html||`<div class="card muted">Пока нет публикаций. Будь первым!</div>`;
- $("popularFeed").innerHTML=html;
+ const empty='<div class="card muted">Пока нет публикаций. Будь первым!</div>';
+ $("feed").innerHTML=html||empty;
+ $("popularFeed").innerHTML=html||empty;
  document.querySelectorAll("[data-like]").forEach(b=>b.onclick=()=>likePost(b.dataset.like));
  document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deletePost(b.dataset.delete));
  document.querySelectorAll("[data-comments]").forEach(b=>b.onclick=()=>toggleComments(b.dataset.comments));
@@ -431,14 +505,11 @@ function renderPosts(){
 }
 async function likePost(id){
  if(!currentUser)return showAuth();
- try{
-  const ref=doc(db,"posts",id);
-  await updateDoc(ref,{likes:increment(1)});
- }catch(e){alert(friendlyError(e));}
+ try{await updateDoc(doc(db,"posts",id),{likes:increment(1)});}
+ catch(e){alert(friendlyError(e));}
 }
 async function deletePost(id){
- if(!currentUser)return;
- if(!confirm("Удалить публикацию?"))return;
+ if(!currentUser||!confirm("Удалить публикацию?"))return;
  try{await deleteDoc(doc(db,"posts",id));}
  catch(e){alert(friendlyError(e));}
 }
@@ -451,31 +522,28 @@ async function toggleComments(id){
 async function loadComments(id){
  const list=$("comment-list-"+id);
  try{
-  const {getDocs}=await import("https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js");
   const snap=await getDocs(collection(db,"posts",id,"comments"));
   list.innerHTML=snap.docs.map(d=>{
    const c=d.data();
    return `<div class="comment"><b>${escapeHTML(c.authorNick||"Ученик")}</b><p>${escapeHTML(c.text)}</p></div>`;
-  }).join("")||'<small>Комментариев пока нет.</small>';
+  }).join("")||"<small>Комментариев пока нет.</small>";
  }catch(e){list.textContent=friendlyError(e);}
 }
 async function sendComment(id){
  if(!currentUser)return showAuth();
- const input=$("comment-input-"+id);
- const text=input.value.trim();
+ const input=$("comment-input-"+id),text=input.value.trim();
  if(!text)return;
  try{
   await addDoc(collection(db,"posts",id,"comments"),{
    uid:currentUser.uid,authorNick:profile?.nick||"Ученик",
    text,createdAt:serverTimestamp()
   });
-  input.value="";
-  await loadComments(id);
+  input.value="";await loadComments(id);
  }catch(e){alert(friendlyError(e));}
 }
 async function reportPost(id){
  if(!currentUser)return showAuth();
- const reason=prompt("Почему ты жалуешься на эту публикацию?");
+ const reason=prompt("Почему ты жалуешься на публикацию?");
  if(!reason?.trim())return;
  try{
   await addDoc(collection(db,"reports"),{
@@ -492,16 +560,131 @@ $("publishBtn").onclick=async()=>{
  if(text.length>3000)return alert("Максимум 3000 символов.");
  try{
   await addDoc(collection(db,"posts"),{
-   uid:currentUser.uid,
-   authorNick:profile?.nick||"Ученик",
-   anonymous:$("anonymous").checked,
-   text,category:$("postCategory").value,
-   likes:0,createdAt:serverTimestamp()
+   uid:currentUser.uid,authorNick:profile?.nick||"Ученик",
+   anonymous:$("anonymous").checked,text,
+   category:$("postCategory").value,likes:0,
+   createdAt:serverTimestamp()
   });
-  $("postText").value="";
-  $("anonymous").checked=false;
+  $("postText").value="";$("anonymous").checked=false;
  }catch(e){alert(friendlyError(e));}
 };
+
+/* ОБРАЩЕНИЯ */
+$("sendReport").onclick=async()=>{
+ if(!currentUser)return showAuth();
+ const body=$("reportBody").value.trim();
+ if(body.length<30)return alert("Опиши проблему подробнее (минимум 30 символов).");
+ if(!privateData?.fullName||!profile?.nick)return alert("Не найдены данные профиля.");
+ const button=$("sendReport");
+ button.disabled=true;
+ $("reportMessage").textContent="Отправка...";
+ try{
+  await addDoc(collection(db,"schoolReports"),{
+   uid:currentUser.uid,
+   topic:$("reportTopic").value,
+   recipient:$("reportRecipient").value,
+   body,
+   status:"Новое",
+   createdAt:serverTimestamp()
+  });
+  $("reportBody").value="";
+  $("reportMessage").textContent="Обращение отправлено.";
+  await loadMyReports();
+ }catch(e){
+  $("reportMessage").textContent=friendlyError(e);
+ }finally{button.disabled=false;}
+};
+
+async function loadMyReports(){
+ if(!currentUser)return;
+ try{
+  const q=query(collection(db,"schoolReports"),where("uid","==",currentUser.uid));
+  const snap=await getDocs(q);
+  const items=snap.docs.map(d=>({id:d.id,...d.data()}));
+  items.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+  $("myReports").innerHTML=items.length?items.map(r=>`
+   <div class="comment">
+    <b>${escapeHTML(r.topic)}</b>
+    <span class="status">${escapeHTML(r.status||"Новое")}</span>
+    <p>${escapeHTML(r.recipient)}</p>
+    <p>${escapeHTML(r.body)}</p>
+   </div>
+  `).join(""):"У тебя пока нет обращений.";
+ }catch(e){$("myReports").textContent=friendlyError(e);}
+}
+
+/* АДМИН */
+async function loadAdminReports(){
+ if(!isAdmin())return;
+ $("adminReports").textContent="Загрузка...";
+ try{
+  const snap=await getDocs(collection(db,"schoolReports"));
+  const items=snap.docs.map(d=>({id:d.id,...d.data()}));
+  items.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+
+  if(!items.length){
+   $("adminReports").textContent="Обращений пока нет.";
+   return;
+  }
+
+  const cards=await Promise.all(items.map(async r=>{
+   let realName="Не найдено";
+   let nick="Никнейм не найден";
+   let className="Не указан";
+
+   try{
+    const [privateSnap,publicSnap]=await Promise.all([
+     getDoc(doc(db,"privateUsers",r.uid)),
+     getDoc(doc(db,"publicProfiles",r.uid))
+    ]);
+    if(privateSnap.exists()){
+     const data=privateSnap.data();
+     realName=data.fullName||realName;
+     className=data.className||className;
+    }
+    if(publicSnap.exists()){
+     nick=publicSnap.data().nick||nick;
+    }
+   }catch(e){console.error(e);}
+
+   const date=r.createdAt?.toDate?.().toLocaleString("ru-RU")||"Дата не указана";
+
+   return `<article class="card">
+    <div class="post-head">
+     <div class="admin-sender">
+      ${escapeHTML(nick)} | ${escapeHTML(realName)}
+     </div>
+     <span class="status">${escapeHTML(r.status||"Новое")}</span>
+    </div>
+    <p class="muted">${escapeHTML(className)} · ${escapeHTML(date)}</p>
+    <h3>${escapeHTML(r.topic)}</h3>
+    <p><b>Адресат:</b> ${escapeHTML(r.recipient)}</p>
+    <p class="post-text">${escapeHTML(r.body)}</p>
+    <label>Изменить статус</label>
+    <select data-status="${r.id}">
+     <option ${r.status==="Новое"?"selected":""}>Новое</option>
+     <option ${r.status==="Рассматривается"?"selected":""}>Рассматривается</option>
+     <option ${r.status==="Рассмотрено"?"selected":""}>Рассмотрено</option>
+    </select>
+    <button class="primary" data-save-status="${r.id}">Сохранить статус</button>
+   </article>`;
+  }));
+
+  $("adminReports").innerHTML=cards.join("");
+
+  document.querySelectorAll("[data-save-status]").forEach(b=>{
+   b.onclick=async()=>{
+    const id=b.dataset.saveStatus;
+    const status=document.querySelector(`[data-status="${id}"]`).value;
+    try{
+     await updateDoc(doc(db,"schoolReports",id),{status});
+     alert("Статус обновлён.");
+     loadAdminReports();
+    }catch(e){alert(friendlyError(e));}
+   };
+  });
+ }catch(e){$("adminReports").textContent=friendlyError(e);}
+}
 
 subscribePosts();
 authMode();
